@@ -49,4 +49,32 @@ describe('Booking API safety', () => {
     });
     assert.equal(moved.status, 409);
   });
+
+  for (const [label, rawBody] of [
+    ['malformed JSON', '{bad'],
+    ['empty body', ''],
+    ['null JSON', 'null'],
+    ['missing fields', '{}'],
+  ]) {
+    it(`rejects ${label} on POST /api/bookings with 400 and keeps server alive`, async () => {
+      const response = await post(rawBody);
+      assert.equal(response.status, 400);
+      assert.equal(typeof response.body.error, 'string');
+      assert.ok(response.body.error.trim().length > 0);
+      assert.equal((await server.api('/api/health')).status, 200);
+    });
+  }
+
+  for (const [label, rawBody] of [
+    ['malformed JSON', '{bad'],
+    ['null JSON', 'null'],
+  ]) {
+    it(`rejects ${label} on PATCH /api/bookings/:id/cancel with 400 and keeps server alive`, async () => {
+      const response = await server.api('/api/bookings/1/cancel', {method: 'PATCH', body: rawBody});
+      assert.equal(response.status, 400);
+      assert.equal(typeof response.body.error, 'string');
+      assert.ok(response.body.error.trim().length > 0);
+      assert.equal((await server.api('/api/health')).status, 200);
+    });
+  }
 });
