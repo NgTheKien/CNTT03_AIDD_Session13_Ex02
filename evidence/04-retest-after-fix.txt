@@ -1,0 +1,23 @@
+=== Case 1: Đặt lịch (POST /api/bookings) | body="{bad" ===
+Máy chủ trả: 400 {"error":"Dữ liệu không hợp lệ"}
+Còn chạy?: Có (200 {"ok":true})
+
+=== Case 2: Đặt lịch (POST /api/bookings) | body="" ===
+Máy chủ trả: 400 {"error":"Dữ liệu không hợp lệ"}
+Còn chạy?: Có (200 {"ok":true})
+
+=== Case 3: Đặt lịch (POST /api/bookings) | body="null" ===
+Máy chủ trả: 400 {"error":"Dữ liệu không hợp lệ"}
+Còn chạy?: Có (200 {"ok":true})
+
+=== Case 4: Đặt lịch (POST /api/bookings) | body="{}" ===
+Máy chủ trả: 400 {"error":"Thông tin chưa hợp lệ"}
+Còn chạy?: Có (200 {"ok":true})
+
+=== Case 5: Hủy lịch (PATCH /api/bookings/1/cancel) | body="{bad" ===
+Máy chủ trả: 400 {"error":"Dữ liệu không hợp lệ"}
+Còn chạy?: Có (200 {"ok":true})
+
+=== Case 6: Hủy lịch (PATCH /api/bookings/1/cancel) | body="null" ===
+Máy chủ trả: 400 {"error":"Dữ liệu không hợp lệ"}
+Còn chạy?: Có (200 {"ok":true})

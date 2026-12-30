@@ -1,0 +1,27 @@
+=== Case 1: Đặt lịch (POST /api/bookings) | body="{bad" ===
+Máy chủ trả: Không trả lời (UND_ERR_SOCKET)
+Còn chạy?: Không (exitCode=1)
+Stderr: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+
+=== Case 2: Đặt lịch (POST /api/bookings) | body="" ===
+Máy chủ trả: Không trả lời (UND_ERR_SOCKET)
+Còn chạy?: Không (exitCode=1)
+Stderr: SyntaxError: Unexpected end of JSON input
+
+=== Case 3: Đặt lịch (POST /api/bookings) | body="null" ===
+Máy chủ trả: Không trả lời (UND_ERR_SOCKET)
+Còn chạy?: Không (exitCode=1)
+Stderr: TypeError: Cannot destructure property 'roomId' of 'body' as it is null.
+
+=== Case 4: Đặt lịch (POST /api/bookings) | body="{}" ===
+Máy chủ trả: 400 {"error":"Thông tin chưa hợp lệ"}
+Còn chạy?: Có
+
+=== Case 5: Hủy lịch (PATCH /api/bookings/1/cancel) | body="{bad" ===
+Máy chủ trả: Không trả lời (UND_ERR_SOCKET)
+Còn chạy?: Không (exitCode=1)
+Stderr: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+
+=== Case 6: Hủy lịch (PATCH /api/bookings/1/cancel) | body="null" ===
+Máy chủ trả: 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+Còn chạy?: Có

@@ -1,0 +1,130 @@
+
+> test
+> node --test
+
+▶ Booking API
+  ✔ creates a single booking and reflects it in bookings and room availability (21.860292ms)
+  ✔ rejects invalid booking payloads with 400 (22.100375ms)
+  ✔ rejects overlapping bookings in the same room but allows adjacent slots and other rooms (19.772167ms)
+  ✔ handles weekly recurring bookings, validation, and partial conflicts (13.943458ms)
+  ✔ cancels a booking by status and frees the slot for re-booking (14.584542ms)
+  ✔ cancels following occurrences in a weekly series (9.516875ms)
+  ✔ returns 404 when cancelling a non-existent booking (3.505917ms)
+  ✔ (1) allows cancelling a booking that starts in the future (10.674042ms)
+  ✔ (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked (15.585625ms)
+  ✔ (3) cancelling following occurrences only cancels unstarted occurrences (11.085208ms)
+  ✔ returns 404 when rescheduling a non-existent booking (2.232667ms)
+  ✔ rejects invalid time ranges when rescheduling with 400 (13.818083ms)
+  ✔ rejects rescheduling a cancelled booking with 409 and keeps original times (11.205459ms)
+  ✔ rejects rescheduling a past or ongoing booking with 409 and keeps original times (15.438375ms)
+✔ Booking API (359.412625ms)
+▶ date helpers
+  ✔ formatDateVN converts YYYY-MM-DD to DD/MM/YYYY (0.58925ms)
+  ✔ formatDateVN handles empty or non-ISO values gracefully (0.078875ms)
+  ✔ addDaysISO adds days across month and year boundaries (1.018792ms)
+  ✔ generateWeeklyDates returns weekly ISO dates for the given week count (0.561541ms)
+  ✔ isBookingNotStarted checks future date and same-day start time (0.111333ms)
+  ✔ isValidTimeRange validates HH:MM format and endTime > startTime (0.1285ms)
+  ✔ reads the current time as Vietnam time on any machine (0.135041ms)
+✔ date helpers (3.837458ms)
+▶ Booking API safety
+  ✔ rejects a title made of spaces only (8.334292ms)
+  ✔ rejects a date that does not exist (5.20075ms)
+  ✔ rejects a room that does not exist (4.544334ms)
+  ✔ moves a booking to a free time (18.892333ms)
+  ✔ refuses to move a booking onto another one (23.8565ms)
+  ✖ rejects malformed JSON on POST /api/bookings with 400 and keeps server alive (6.325958ms)
+  ✖ rejects empty body on POST /api/bookings with 400 and keeps server alive (1.753333ms)
+  ✖ rejects null JSON on POST /api/bookings with 400 and keeps server alive (1.460459ms)
+  ✖ rejects missing fields on POST /api/bookings with 400 and keeps server alive (3.322708ms)
+  ✖ rejects malformed JSON on PATCH /api/bookings/:id/cancel with 400 and keeps server alive (2.186458ms)
+  ✖ rejects null JSON on PATCH /api/bookings/:id/cancel with 400 and keeps server alive (1.432416ms)
+✖ Booking API safety (244.842209ms)
+ℹ tests 32
+ℹ suites 3
+ℹ pass 26
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 440.249916
+
+✖ failing tests:
+
+test at tests/safety.api.test.js:59:5
+✖ rejects malformed JSON on POST /api/bookings with 400 and keeps server alive (6.325958ms)
+  [TypeError: fetch failed] {
+    [cause]: Error [SocketError]: other side closed
+        at Socket.onHttpSocketEnd (node:internal/deps/undici/undici:7741:26)
+        at Socket.emit (node:events:521:24)
+        at endReadableNT (node:internal/streams/readable:1746:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: { localAddress: '127.0.0.1', localPort: 50648, remoteAddress: '127.0.0.1', remotePort: 50641, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1686, bytesRead: 2810 }
+    }
+  }
+
+test at tests/safety.api.test.js:59:5
+✖ rejects empty body on POST /api/bookings with 400 and keeps server alive (1.753333ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:50641
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 50641
+    }
+  }
+
+test at tests/safety.api.test.js:59:5
+✖ rejects null JSON on POST /api/bookings with 400 and keeps server alive (1.460459ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:50641
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 50641
+    }
+  }
+
+test at tests/safety.api.test.js:59:5
+✖ rejects missing fields on POST /api/bookings with 400 and keeps server alive (3.322708ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:50641
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 50641
+    }
+  }
+
+test at tests/safety.api.test.js:72:5
+✖ rejects malformed JSON on PATCH /api/bookings/:id/cancel with 400 and keeps server alive (2.186458ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:50641
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 50641
+    }
+  }
+
+test at tests/safety.api.test.js:72:5
+✖ rejects null JSON on PATCH /api/bookings/:id/cancel with 400 and keeps server alive (1.432416ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:50641
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 50641
+    }
+  }
